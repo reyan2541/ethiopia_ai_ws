@@ -1,0 +1,2733 @@
+<?xml version="1.0"?>
+<!--
+  Ethiopia AI Search — Gazebo World (Q5.2)
+  Cities: Figure 5 relaxed graph
+  Start (Blue) → BFS Path (Green pillars + Yellow roads) → Goal (Gold)
+-->
+<sdf version="1.8">
+<world name="ethiopia_world">
+
+  <plugin filename="gz-sim-user-commands-system"
+          name="gz::sim::systems::UserCommands"/>
+  <plugin filename="gz-sim-scene-broadcaster-system"
+          name="gz::sim::systems::SceneBroadcaster"/>
+  <plugin filename="gz-sim-physics-system"
+          name="gz::sim::systems::Physics"/>
+  <plugin filename="gz-sim-sensors-system"
+          name="gz::sim::systems::Sensors">
+    <render_engine>ogre2</render_engine>
+  </plugin>
+
+  <!-- Physics -->
+  <physics name="ode" type="ode">
+    <max_step_size>0.001</max_step_size>
+    <real_time_factor>1.0</real_time_factor>
+    <real_time_update_rate>1000</real_time_update_rate>
+  </physics>
+
+  <!-- Sun -->
+  <light name="sun" type="directional">
+    <cast_shadows>true</cast_shadows>
+    <pose>0 0 500 0 0 0</pose>
+    <diffuse>1.0 0.98 0.9 1</diffuse>
+    <specular>0.2 0.2 0.2 1</specular>
+    <direction>-0.4 0.1 -0.9</direction>
+  </light>
+
+  <!-- Ambient -->
+  <light name="fill" type="directional">
+    <cast_shadows>false</cast_shadows>
+    <pose>0 0 200 0 0 0</pose>
+    <diffuse>0.5 0.55 0.6 1</diffuse>
+    <specular>0 0 0 1</specular>
+    <direction>0.5 -0.1 -0.9</direction>
+  </light>
+
+  <!-- Ground (savanna) -->
+  <model name="ground_plane">
+    <static>true</static>
+    <link name="link">
+      <collision name="col">
+        <geometry><plane><normal>0 0 1</normal><size>5000 5000</size></plane></geometry>
+        <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+      </collision>
+      <visual name="vis">
+        <geometry><plane><normal>0 0 1</normal><size>5000 5000</size></plane></geometry>
+        <material>
+          <ambient>0.50 0.55 0.38 1</ambient>
+          <diffuse>0.56 0.62 0.42 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- City: Addis Ababa [START] -->
+  <model name="city_Addis_Ababa">
+    <static>true</static>
+    <pose>0.00 -0.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.05 0.2 0.9 1</ambient><diffuse>0.1 0.3 1.0 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>3.85 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>3.85 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.05 0.15 0.7 1</ambient>
+          <diffuse>0.05 0.15 0.7 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Adama [OTHER] -->
+  <model name="city_Adama">
+    <static>true</static>
+    <pose>40.00 20.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Ambo [OTHER] -->
+  <model name="city_Ambo">
+    <static>true</static>
+    <pose>-40.00 -10.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Nekemte [OTHER] -->
+  <model name="city_Nekemte">
+    <static>true</static>
+    <pose>-90.00 -20.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.45 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.45 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Gimbi [OTHER] -->
+  <model name="city_Gimbi">
+    <static>true</static>
+    <pose>-110.00 -40.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Dembi Dolo [OTHER] -->
+  <model name="city_Dembi_Dolo">
+    <static>true</static>
+    <pose>-140.00 -30.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>3.50 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>3.50 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Bedelle [OTHER] -->
+  <model name="city_Bedelle">
+    <static>true</static>
+    <pose>-80.00 10.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.45 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.45 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Gore [OTHER] -->
+  <model name="city_Gore">
+    <static>true</static>
+    <pose>-120.00 30.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Gambella [OTHER] -->
+  <model name="city_Gambella">
+    <static>true</static>
+    <pose>-160.00 40.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.80 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.80 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Tepi [OTHER] -->
+  <model name="city_Tepi">
+    <static>true</static>
+    <pose>-130.00 60.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Bonga [OTHER] -->
+  <model name="city_Bonga">
+    <static>true</static>
+    <pose>-100.00 70.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Jimma [OTHER] -->
+  <model name="city_Jimma">
+    <static>true</static>
+    <pose>-80.00 60.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Mezan Teferi [OTHER] -->
+  <model name="city_Mezan_Teferi">
+    <static>true</static>
+    <pose>-110.00 90.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>4.20 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>4.20 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Dawro [OTHER] -->
+  <model name="city_Dawro">
+    <static>true</static>
+    <pose>-80.00 110.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Wolkite [OTHER] -->
+  <model name="city_Wolkite">
+    <static>true</static>
+    <pose>-30.00 40.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.45 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.45 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Buta Jirra [OTHER] -->
+  <model name="city_Buta_Jirra">
+    <static>true</static>
+    <pose>10.00 40.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>3.50 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>3.50 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Hossana [OTHER] -->
+  <model name="city_Hossana">
+    <static>true</static>
+    <pose>-50.00 80.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.45 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.45 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Worabe [OTHER] -->
+  <model name="city_Worabe">
+    <static>true</static>
+    <pose>-20.00 70.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.10 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.10 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Batu [OTHER] -->
+  <model name="city_Batu">
+    <static>true</static>
+    <pose>30.00 50.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Assella [OTHER] -->
+  <model name="city_Assella">
+    <static>true</static>
+    <pose>60.00 40.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.45 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.45 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Shashemene [OTHER] -->
+  <model name="city_Shashemene">
+    <static>true</static>
+    <pose>0.00 100.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>3.50 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>3.50 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Hawassa [OTHER] -->
+  <model name="city_Hawassa">
+    <static>true</static>
+    <pose>-20.00 120.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.45 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.45 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Wolaita Sodo [OTHER] -->
+  <model name="city_Wolaita_Sodo">
+    <static>true</static>
+    <pose>-50.00 120.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>4.20 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>4.20 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Arba Minch [OTHER] -->
+  <model name="city_Arba_Minch">
+    <static>true</static>
+    <pose>-60.00 150.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>3.50 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>3.50 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Dilla [OTHER] -->
+  <model name="city_Dilla">
+    <static>true</static>
+    <pose>-20.00 150.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Dodolla [OTHER] -->
+  <model name="city_Dodolla">
+    <static>true</static>
+    <pose>40.00 120.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.45 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.45 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Bale [OTHER] -->
+  <model name="city_Bale">
+    <static>true</static>
+    <pose>70.00 130.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Assasa [OTHER] -->
+  <model name="city_Assasa">
+    <static>true</static>
+    <pose>60.00 100.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.10 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.10 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Goba [OTHER] -->
+  <model name="city_Goba">
+    <static>true</static>
+    <pose>100.00 110.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Sof Oumer [OTHER] -->
+  <model name="city_Sof_Oumer">
+    <static>true</static>
+    <pose>120.00 110.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>3.15 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>3.15 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Debre Birhan [OTHER] -->
+  <model name="city_Debre_Birhan">
+    <static>true</static>
+    <pose>20.00 -40.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>4.20 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>4.20 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Matahara [OTHER] -->
+  <model name="city_Matahara">
+    <static>true</static>
+    <pose>60.00 10.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.80 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.80 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Awash [OTHER] -->
+  <model name="city_Awash">
+    <static>true</static>
+    <pose>90.00 -0.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Chiro [OTHER] -->
+  <model name="city_Chiro">
+    <static>true</static>
+    <pose>110.00 -20.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Dire Dawa [OTHER] -->
+  <model name="city_Dire_Dawa">
+    <static>true</static>
+    <pose>130.00 -30.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>3.15 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>3.15 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Harar [GOAL] -->
+  <model name="city_Harar">
+    <static>true</static>
+    <pose>150.00 -20.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.85 0.6 0.0 1</ambient><diffuse>1.0  0.75 0.0 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.7  0.5  0.0 1</ambient>
+          <diffuse>0.7  0.5  0.0 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Babile [OTHER] -->
+  <model name="city_Babile">
+    <static>true</static>
+    <pose>170.00 -10.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.10 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.10 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Jijiga [OTHER] -->
+  <model name="city_Jijiga">
+    <static>true</static>
+    <pose>180.00 -20.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.10 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.10 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Dega Habur [OTHER] -->
+  <model name="city_Dega_Habur">
+    <static>true</static>
+    <pose>170.00 40.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>3.50 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>3.50 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Kebri Dehar [OTHER] -->
+  <model name="city_Kebri_Dehar">
+    <static>true</static>
+    <pose>180.00 90.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>3.85 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>3.85 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- City: Gode [OTHER] -->
+  <model name="city_Gode">
+    <static>true</static>
+    <pose>190.00 130.00 0 0 0 0</pose>
+
+    <!-- Base pillar -->
+    <link name="pillar">
+      <pose>0 0 0.7 0 0 0</pose>
+      <collision name="c"><geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry></collision>
+      <visual name="v">
+        <geometry><cylinder><radius>1.2</radius><length>1.4</length></cylinder></geometry>
+        <material><ambient>0.75 0.1 0.1 1</ambient><diffuse>0.9  0.15 0.15 1</diffuse><specular>0.15 0.15 0.15 1</specular></material>
+      </visual>
+    </link>
+
+    <!-- Sign post (thin white pole) -->
+    <link name="post">
+      <pose>0 0 3.40 0 0 0</pose>
+      <visual name="v">
+        <geometry><cylinder><radius>0.08</radius><length>4.0</length></cylinder></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Sign board with city name -->
+    <link name="sign">
+      <pose>0 0 5.80 0 0 0</pose>
+      <collision name="c"><geometry><box><size>2.00 0.15 0.80</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>2.00 0.15 0.80</size></box></geometry>
+        <material>
+          <ambient>0.6  0.05 0.05 1</ambient>
+          <diffuse>0.6  0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+
+  <!-- Road: Addis Ababa — Adama -->
+  <model name="road_Addis_Ababa_Adama">
+    <static>true</static>
+    <pose>20.000 10.000 0.015 0 0 0.46365</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>44.721 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Addis Ababa — Ambo -->
+  <model name="road_Addis_Ababa_Ambo">
+    <static>true</static>
+    <pose>-20.000 -5.000 0.015 0 0 -2.89661</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>41.231 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Addis Ababa — Debre Birhan -->
+  <model name="road_Addis_Ababa_Debre_Birhan">
+    <static>true</static>
+    <pose>10.000 -20.000 0.015 0 0 -1.10715</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>44.721 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Adama — Matahara -->
+  <model name="road_Adama_Matahara">
+    <static>true</static>
+    <pose>50.000 15.000 0.015 0 0 -0.46365</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>22.361 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Adama — Buta Jirra -->
+  <model name="road_Adama_Buta_Jirra">
+    <static>true</static>
+    <pose>25.000 30.000 0.015 0 0 2.55359</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>36.056 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Adama — Batu -->
+  <model name="road_Adama_Batu">
+    <static>true</static>
+    <pose>35.000 35.000 0.015 0 0 1.89255</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>31.623 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Ambo — Nekemte -->
+  <model name="road_Ambo_Nekemte">
+    <static>true</static>
+    <pose>-65.000 -15.000 0.015 0 0 -2.94420</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>50.990 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Ambo — Wolkite -->
+  <model name="road_Ambo_Wolkite">
+    <static>true</static>
+    <pose>-35.000 15.000 0.015 0 0 1.37340</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>50.990 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Nekemte — Gimbi -->
+  <model name="road_Nekemte_Gimbi">
+    <static>true</static>
+    <pose>-100.000 -30.000 0.015 0 0 -2.35619</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>28.284 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Nekemte — Bedelle -->
+  <model name="road_Nekemte_Bedelle">
+    <static>true</static>
+    <pose>-85.000 -5.000 0.015 0 0 1.24905</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>31.623 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Gimbi — Dembi Dolo -->
+  <model name="road_Gimbi_Dembi_Dolo">
+    <static>true</static>
+    <pose>-125.000 -35.000 0.015 0 0 2.81984</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>31.623 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Dembi Dolo — Gore -->
+  <model name="road_Dembi_Dolo_Gore">
+    <static>true</static>
+    <pose>-130.000 0.000 0.015 0 0 1.24905</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>63.246 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Bedelle — Jimma -->
+  <model name="road_Bedelle_Jimma">
+    <static>true</static>
+    <pose>-80.000 35.000 0.015 0 0 1.57080</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>50.000 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Bedelle — Gore -->
+  <model name="road_Bedelle_Gore">
+    <static>true</static>
+    <pose>-100.000 20.000 0.015 0 0 2.67795</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>44.721 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Gore — Tepi -->
+  <model name="road_Gore_Tepi">
+    <static>true</static>
+    <pose>-125.000 45.000 0.015 0 0 1.89255</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>31.623 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Gore — Gambella -->
+  <model name="road_Gore_Gambella">
+    <static>true</static>
+    <pose>-140.000 35.000 0.015 0 0 2.89661</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>41.231 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Gambella — Tepi -->
+  <model name="road_Gambella_Tepi">
+    <static>true</static>
+    <pose>-145.000 50.000 0.015 0 0 0.58800</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>36.056 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Tepi — Bonga -->
+  <model name="road_Tepi_Bonga">
+    <static>true</static>
+    <pose>-115.000 65.000 0.015 0 0 0.32175</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>31.623 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Tepi — Jimma -->
+  <model name="road_Tepi_Jimma">
+    <static>true</static>
+    <pose>-105.000 60.000 0.015 0 0 0.00000</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>50.000 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Tepi — Mezan Teferi -->
+  <model name="road_Tepi_Mezan_Teferi">
+    <static>true</static>
+    <pose>-120.000 75.000 0.015 0 0 0.98279</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>36.056 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Bonga — Jimma -->
+  <model name="road_Bonga_Jimma">
+    <static>true</static>
+    <pose>-90.000 65.000 0.015 0 0 -0.46365</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>22.361 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Bonga — Mezan Teferi -->
+  <model name="road_Bonga_Mezan_Teferi">
+    <static>true</static>
+    <pose>-105.000 80.000 0.015 0 0 2.03444</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>22.361 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Jimma — Nekemte -->
+  <model name="road_Jimma_Nekemte">
+    <static>true</static>
+    <pose>-85.000 20.000 0.015 0 0 -1.69515</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>80.623 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Jimma — Wolkite -->
+  <model name="road_Jimma_Wolkite">
+    <static>true</static>
+    <pose>-55.000 50.000 0.015 0 0 -0.38051</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>53.852 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Jimma — Hossana -->
+  <model name="road_Jimma_Hossana">
+    <static>true</static>
+    <pose>-65.000 70.000 0.015 0 0 0.58800</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>36.056 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Mezan Teferi — Dawro -->
+  <model name="road_Mezan_Teferi_Dawro">
+    <static>true</static>
+    <pose>-95.000 100.000 0.015 0 0 0.58800</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>36.056 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Dawro — Wolaita Sodo -->
+  <model name="road_Dawro_Wolaita_Sodo">
+    <static>true</static>
+    <pose>-65.000 115.000 0.015 0 0 0.32175</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>31.623 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Wolkite — Worabe -->
+  <model name="road_Wolkite_Worabe">
+    <static>true</static>
+    <pose>-25.000 55.000 0.015 0 0 1.24905</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>31.623 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Wolkite — Hossana -->
+  <model name="road_Wolkite_Hossana">
+    <static>true</static>
+    <pose>-40.000 60.000 0.015 0 0 2.03444</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>44.721 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Wolkite — Buta Jirra -->
+  <model name="road_Wolkite_Buta_Jirra">
+    <static>true</static>
+    <pose>-10.000 40.000 0.015 0 0 0.00000</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>40.000 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Buta Jirra — Batu -->
+  <model name="road_Buta_Jirra_Batu">
+    <static>true</static>
+    <pose>20.000 45.000 0.015 0 0 0.46365</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>22.361 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Hossana — Worabe -->
+  <model name="road_Hossana_Worabe">
+    <static>true</static>
+    <pose>-35.000 75.000 0.015 0 0 -0.32175</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>31.623 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Hossana — Wolaita Sodo -->
+  <model name="road_Hossana_Wolaita_Sodo">
+    <static>true</static>
+    <pose>-50.000 100.000 0.015 0 0 1.57080</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>40.000 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Hossana — Shashemene -->
+  <model name="road_Hossana_Shashemene">
+    <static>true</static>
+    <pose>-25.000 90.000 0.015 0 0 0.38051</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>53.852 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Worabe — Shashemene -->
+  <model name="road_Worabe_Shashemene">
+    <static>true</static>
+    <pose>-10.000 85.000 0.015 0 0 0.98279</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>36.056 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Batu — Assella -->
+  <model name="road_Batu_Assella">
+    <static>true</static>
+    <pose>45.000 45.000 0.015 0 0 -0.32175</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>31.623 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Batu — Shashemene -->
+  <model name="road_Batu_Shashemene">
+    <static>true</static>
+    <pose>15.000 75.000 0.015 0 0 2.11122</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>58.310 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Assella — Assasa -->
+  <model name="road_Assella_Assasa">
+    <static>true</static>
+    <pose>60.000 70.000 0.015 0 0 1.57080</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>60.000 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Shashemene — Hawassa -->
+  <model name="road_Shashemene_Hawassa">
+    <static>true</static>
+    <pose>-10.000 110.000 0.015 0 0 2.35619</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>28.284 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Shashemene — Dodolla -->
+  <model name="road_Shashemene_Dodolla">
+    <static>true</static>
+    <pose>20.000 110.000 0.015 0 0 0.46365</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>44.721 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Shashemene — Assasa -->
+  <model name="road_Shashemene_Assasa">
+    <static>true</static>
+    <pose>30.000 100.000 0.015 0 0 0.00000</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>60.000 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Hawassa — Wolaita Sodo -->
+  <model name="road_Hawassa_Wolaita_Sodo">
+    <static>true</static>
+    <pose>-35.000 120.000 0.015 0 0 3.14159</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>30.000 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Hawassa — Dilla -->
+  <model name="road_Hawassa_Dilla">
+    <static>true</static>
+    <pose>-20.000 135.000 0.015 0 0 1.57080</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>30.000 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Wolaita Sodo — Arba Minch -->
+  <model name="road_Wolaita_Sodo_Arba_Minch">
+    <static>true</static>
+    <pose>-55.000 135.000 0.015 0 0 1.89255</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>31.623 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Dodolla — Bale -->
+  <model name="road_Dodolla_Bale">
+    <static>true</static>
+    <pose>55.000 125.000 0.015 0 0 0.32175</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>31.623 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Bale — Goba -->
+  <model name="road_Bale_Goba">
+    <static>true</static>
+    <pose>85.000 120.000 0.015 0 0 -0.58800</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>36.056 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Bale — Sof Oumer -->
+  <model name="road_Bale_Sof_Oumer">
+    <static>true</static>
+    <pose>95.000 120.000 0.015 0 0 -0.38051</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>53.852 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Assasa — Goba -->
+  <model name="road_Assasa_Goba">
+    <static>true</static>
+    <pose>80.000 105.000 0.015 0 0 0.24498</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>41.231 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Goba — Sof Oumer -->
+  <model name="road_Goba_Sof_Oumer">
+    <static>true</static>
+    <pose>110.000 110.000 0.015 0 0 0.00000</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>20.000 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Goba — Kebri Dehar -->
+  <model name="road_Goba_Kebri_Dehar">
+    <static>true</static>
+    <pose>140.000 100.000 0.015 0 0 -0.24498</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>82.462 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Sof Oumer — Kebri Dehar -->
+  <model name="road_Sof_Oumer_Kebri_Dehar">
+    <static>true</static>
+    <pose>150.000 100.000 0.015 0 0 -0.32175</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>63.246 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Matahara — Awash -->
+  <model name="road_Matahara_Awash">
+    <static>true</static>
+    <pose>75.000 5.000 0.015 0 0 -0.32175</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>31.623 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Awash — Chiro -->
+  <model name="road_Awash_Chiro">
+    <static>true</static>
+    <pose>100.000 -10.000 0.015 0 0 -0.78540</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>28.284 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Chiro — Dire Dawa -->
+  <model name="road_Chiro_Dire_Dawa">
+    <static>true</static>
+    <pose>120.000 -25.000 0.015 0 0 -0.46365</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>22.361 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Dire Dawa — Harar -->
+  <model name="road_Dire_Dawa_Harar">
+    <static>true</static>
+    <pose>140.000 -25.000 0.015 0 0 0.46365</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>22.361 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Dire Dawa — Jijiga -->
+  <model name="road_Dire_Dawa_Jijiga">
+    <static>true</static>
+    <pose>155.000 -25.000 0.015 0 0 0.19740</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>50.990 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Harar — Babile -->
+  <model name="road_Harar_Babile">
+    <static>true</static>
+    <pose>160.000 -15.000 0.015 0 0 0.46365</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>22.361 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Babile — Jijiga -->
+  <model name="road_Babile_Jijiga">
+    <static>true</static>
+    <pose>175.000 -15.000 0.015 0 0 -0.78540</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>14.142 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Jijiga — Dega Habur -->
+  <model name="road_Jijiga_Dega_Habur">
+    <static>true</static>
+    <pose>175.000 10.000 0.015 0 0 1.73595</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>60.828 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Dega Habur — Kebri Dehar -->
+  <model name="road_Dega_Habur_Kebri_Dehar">
+    <static>true</static>
+    <pose>175.000 65.000 0.015 0 0 1.37340</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>50.990 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- Road: Kebri Dehar — Gode -->
+  <model name="road_Kebri_Dehar_Gode">
+    <static>true</static>
+    <pose>185.000 110.000 0.015 0 0 1.32582</pose>
+    <link name="r">
+      <visual name="v">
+        <geometry><box><size>41.231 0.5 0.03</size></box></geometry>
+        <material>
+          <ambient>0.25 0.23 0.20 1</ambient>
+          <diffuse>0.32 0.30 0.26 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+
+  <!-- ════════════════════════════════════════════════════
+       THREE-WHEEL ROBOT — Q5.1  (embedded in world)
+       Spawned at Addis Ababa: (0.0, -0.0)
+       ════════════════════════════════════════════════════ -->
+  <model name="ethiopia_robot">
+    <pose>0.00 -0.00 0.16 0 0 0</pose>
+    <self_collide>false</self_collide>
+
+    <!-- ── Chassis ── -->
+    <link name="chassis">
+      <inertial>
+        <mass>5.0</mass>
+        <inertia><ixx>0.072</ixx><iyy>0.086</iyy><izz>0.102</izz>
+                 <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="chassis_col">
+        <geometry><box><size>0.50 0.35 0.12</size></box></geometry>
+      </collision>
+      <visual name="chassis_vis">
+        <geometry><box><size>0.50 0.35 0.12</size></box></geometry>
+        <material>
+          <ambient>0.1 0.5 0.15 1</ambient>
+          <diffuse>0.15 0.65 0.2 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Sensor 1: GPU Lidar (Proximity) -->
+      <sensor name="proximity_lidar" type="gpu_lidar">
+        <pose>0.20 0 0.08 0 0 0</pose>
+        <always_on>true</always_on><update_rate>10</update_rate><visualize>true</visualize>
+        <lidar>
+          <scan><horizontal>
+            <samples>720</samples><resolution>1</resolution>
+            <min_angle>-3.14159</min_angle><max_angle>3.14159</max_angle>
+          </horizontal></scan>
+          <range><min>0.10</min><max>30.0</max><resolution>0.01</resolution></range>
+        </lidar>
+        <topic>/scan</topic>
+      </sensor>
+
+      <!-- Sensor 2: IMU (Gyroscope) -->
+      <sensor name="imu_sensor" type="imu">
+        <pose>0 0 0.06 0 0 0</pose>
+        <always_on>true</always_on><update_rate>50</update_rate>
+        <imu>
+          <angular_velocity>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.0001</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.0001</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.0001</stddev></noise></z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.001</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.001</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.001</stddev></noise></z>
+          </linear_acceleration>
+        </imu>
+        <topic>/imu</topic>
+      </sensor>
+
+      <!-- Sensor 3: RGB Camera -->
+      <sensor name="rgb_camera" type="camera">
+        <pose>0.26 0 0.07 0 0 0</pose>
+        <always_on>true</always_on><update_rate>15</update_rate>
+        <camera>
+          <horizontal_fov>1.3963</horizontal_fov>
+          <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+          <clip><near>0.05</near><far>300</far></clip>
+        </camera>
+        <topic>/camera/image_raw</topic>
+      </sensor>
+    </link>
+
+    <!-- ── Left Wheel ── -->
+    <link name="left_wheel">
+      <pose>0.0 0.20 -0.04 -1.5708 0 0</pose>
+      <inertial><mass>0.6</mass>
+        <inertia><ixx>0.0015</ixx><iyy>0.0015</iyy><izz>0.003</izz>
+                 <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="col">
+        <geometry><cylinder><radius>0.10</radius><length>0.05</length></cylinder></geometry>
+        <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+      </collision>
+      <visual name="vis">
+        <geometry><cylinder><radius>0.10</radius><length>0.05</length></cylinder></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material>
+      </visual>
+    </link>
+    <joint name="left_wheel_joint" type="revolute">
+      <parent>chassis</parent><child>left_wheel</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <!-- ── Right Wheel ── -->
+    <link name="right_wheel">
+      <pose>0.0 -0.20 -0.04 -1.5708 0 0</pose>
+      <inertial><mass>0.6</mass>
+        <inertia><ixx>0.0015</ixx><iyy>0.0015</iyy><izz>0.003</izz>
+                 <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="col">
+        <geometry><cylinder><radius>0.10</radius><length>0.05</length></cylinder></geometry>
+        <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+      </collision>
+      <visual name="vis">
+        <geometry><cylinder><radius>0.10</radius><length>0.05</length></cylinder></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material>
+      </visual>
+    </link>
+    <joint name="right_wheel_joint" type="revolute">
+      <parent>chassis</parent><child>right_wheel</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <!-- ── Front Caster (3rd wheel) ── -->
+    <link name="caster">
+      <pose>0.21 0 -0.09 0 0 0</pose>
+      <inertial><mass>0.2</mass>
+        <inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz>
+                 <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="col">
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <surface><friction><ode><mu>0.0</mu><mu2>0.0</mu2></ode></friction></surface>
+      </collision>
+      <visual name="vis">
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.4 0.4 0.4 1</diffuse></material>
+      </visual>
+    </link>
+    <joint name="caster_joint" type="ball">
+      <parent>chassis</parent><child>caster</child>
+    </joint>
+
+    <!-- Diff-drive plugin: /cmd_vel → wheels, wheels → /odom -->
+    <plugin filename="gz-sim-diff-drive-system"
+            name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.40</wheel_separation>
+      <wheel_radius>0.10</wheel_radius>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
+      <odom_publish_frequency>20</odom_publish_frequency>
+    </plugin>
+
+    <!-- Joint states for tf tree -->
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+    </plugin>
+  </model>
+
+</world>
+</sdf>

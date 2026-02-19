@@ -1,0 +1,103 @@
+# Traveling Ethiopia AI Search Problem
+
+An AI course project implementing various search algorithms on Ethiopian cities
+state-space graphs. All **five questions** are fully implemented and ready to present.
+
+---
+
+## Project Structure
+
+```
+ethiopia_ai_ws/
+├── README.md                           ← This file
+├── run_all.py                          ← One-click runner for Q1–Q4
+├── Figures/                            ← Problem figures (Figures 1–5)
+├── data/                               ← Graph data in JSON format
+│   ├── graph_figure1.json              ← 78 cities, unweighted (Q1)
+│   ├── graph_figure2.json              ← 78 cities, weighted edges (Q2)
+│   ├── graph_figure3.json              ← 78 cities, weighted + heuristics (Q3)
+│   ├── graph_figure4.json              ← Adversarial game tree (Q4)
+│   └── graph_figure5.json              ← Relaxed graph, ~35 cities (Q5)
+├── src/                                ← Source code for Q1–Q4
+│   ├── question1_bfs_dfs.py            ← BFS & DFS
+│   ├── question2_ucs.py               ← UCS + Multi-goal UCS
+│   ├── question3_astar.py             ← A* Search
+│   └── question4_minimax.py           ← MiniMax Search
+└── ros2_ws/                            ← ROS 2 package for Q5
+    ├── package.xml / setup.py / setup.cfg
+    ├── resource/ethiopia_navigation
+    ├── data/graph_figure5.json
+    ├── launch/ethiopia_nav.launch.py   ← Gazebo + ROS bridge launch
+    ├── worlds/ethiopia.sdf             ← Generated Gazebo world
+    └── ethiopia_navigation/
+        ├── __init__.py
+        ├── world_builder.py            ← Q5.1 robot + Q5.2 world generator
+        └── navigator.py               ← Q5.3 ROS 2 BFS navigator node
+```
+
+---
+
+## How to Run
+
+### Questions 1–4 (Python only, no extra dependencies)
+
+```bash
+# Run ALL questions at once
+python3 run_all.py
+
+# Or run individually
+python3 src/question1_bfs_dfs.py
+python3 src/question2_ucs.py
+python3 src/question3_astar.py
+python3 src/question4_minimax.py
+```
+
+### Question 5 (Requires ROS 2 Humble + Gazebo)
+
+```bash
+# Step 1 — Generate the Gazebo world file
+cd ros2_ws
+python3 ethiopia_navigation/world_builder.py
+
+# Step 2 — Build the ROS 2 package
+colcon build --packages-select ethiopia_navigation
+source install/setup.bash
+
+# Step 3 — Launch Gazebo simulation
+ros2 launch ethiopia_navigation ethiopia_nav.launch.py
+
+# Step 4 — In a new terminal, run the navigator
+source install/setup.bash
+ros2 run ethiopia_navigation navigator --ros-args -p start:="Addis Ababa" -p goal:="Harar"
+```
+
+---
+
+## Questions Summary
+
+### Question 1 — BFS & DFS (Figure 1)
+- **1.1** Converts the state-space graph into an adjacency list (Python `dict`).
+- **1.2** `GraphSearcher` class accepts graph, start, goal, and strategy (`'bfs'` or `'dfs'`), returns the solution path.
+- BFS uses a **Queue** (FIFO) — guarantees shortest path by number of edges.
+- DFS uses a **Stack** (LIFO) — explores depth-first, may find a longer path.
+
+### Question 2 — Uniform Cost Search (Figure 2)
+- **2.1** Converts the weighted graph into `dict[city, dict[neighbor, cost]]`.
+- **2.2** UCS finds optimal path from **Addis Ababa → Lalibela** (cost = 30).
+- **2.3** Multi-goal UCS visits 8 cities (Axum, Gondar, Lalibela, Babile, Jimma, Bale, Sof Oumer, Arba Minch) using greedy nearest-first strategy preserving local optimum (total cost = 232).
+
+### Question 3 — A* Search (Figure 3)
+- A* Search finds optimal path from **Addis Ababa → Moyale** (cost = 26, 9 nodes expanded).
+- Path: Addis Ababa → Adama → Batu → Shashemene → Hawassa → Dilla → Bule Hora → Yabello → Moyale
+- f(n) = g(n) + h(n) remains constant at 26 along the optimal path (perfect heuristic).
+
+### Question 4 — MiniMax Search (Figure 4)
+- Adversary (MIN) at Addis Ababa, Agent (MAX) wants best coffee.
+- Best achievable coffee quality: **7/10** (via Kaffa).
+- Decision path: Addis Ababa → Ambo → Buta Jirra → Worabe → Kaffa.
+- The adversary steers away from Gedo (which could yield 8/10).
+
+### Question 5 — Robot Navigation (Figure 5)
+- **5.1** Three-wheel differential-drive robot with: Lidar (proximity), IMU (gyroscope), RGB Camera.
+- **5.2** Gazebo `.sdf` world with all cities from Figure 5 on a Cartesian grid, plus roads.
+- **5.3** ROS 2 node using **BFS** (uninformed search) to plan and navigate between any two cities.

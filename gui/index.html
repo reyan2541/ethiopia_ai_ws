@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traveling Ethiopia — AI Search Visualizer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0a0e1a;
+    --surface:   #111828;
+    --glass:     rgba(255,255,255,0.04);
+    --border:    rgba(255,255,255,0.08);
+    --accent:    #4f9eff;
+    --accent2:   #a855f7;
+    --green:     #22c55e;
+    --orange:    #f97316;
+    --red:       #ef4444;
+    --yellow:    #eab308;
+    --text:      #e2e8f0;
+    --muted:     #64748b;
+    --node-r:    22;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 64px;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo {
+    font-size: 18px; font-weight: 700;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .logo span { font-weight: 300; }
+
+  /* ── Tabs ── */
+  .tabs {
+    display: flex; gap: 4px; margin-left: auto;
+  }
+  .tab {
+    padding: 8px 20px; border-radius: 8px; cursor: pointer;
+    font-size: 13px; font-weight: 500; border: 1px solid transparent;
+    transition: all .2s; color: var(--muted);
+    background: transparent;
+  }
+  .tab:hover { color: var(--text); background: var(--glass); }
+  .tab.active {
+    color: var(--accent);
+    background: rgba(79,158,255,0.12);
+    border-color: rgba(79,158,255,0.3);
+  }
+
+  /* ── Layout ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    height: calc(100vh - 64px);
+    gap: 0;
+  }
+
+  /* ── Canvas Panel ── */
+  .canvas-panel {
+    position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 30% 30%, rgba(79,158,255,0.05) 0%, transparent 70%),
+                radial-gradient(ellipse at 80% 80%, rgba(168,85,247,0.04) 0%, transparent 60%),
+                var(--bg);
+  }
+  #mainCanvas { width:100%; height:100%; display:block; cursor:grab; }
+  #mainCanvas:active { cursor:grabbing; }
+
+  /* canvas toolbar */
+  .canvas-toolbar {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 8px;
+    background: rgba(17,24,40,0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 8px 12px;
+  }
+  .toolbar-btn {
+    padding: 6px 16px; border-radius: 8px; border: none; cursor: pointer;
+    font-size: 12px; font-weight: 600; font-family: 'Inter', sans-serif;
+    transition: all .2s;
+  }
+  .btn-run {
+    background: linear-gradient(135deg, var(--accent), #6366f1);
+    color: #fff;
+  }
+  .btn-run:hover { opacity: .85; transform: translateY(-1px); }
+  .btn-run:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+  .btn-step {
+    background: var(--glass); color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-step:hover { background: rgba(255,255,255,0.08); }
+  .btn-reset {
+    background: rgba(239,68,68,0.15); color: var(--red);
+    border: 1px solid rgba(239,68,68,0.3);
+  }
+  .btn-reset:hover { background: rgba(239,68,68,0.25); }
+
+  /* speed */
+  .speed-group { display:flex; align-items:center; gap:6px; }
+  .speed-group label { font-size:11px; color:var(--muted); }
+  .speed-group input { width:70px; accent-color: var(--accent); }
+
+  /* ── Side Panel ── */
+  .side {
+    border-left: 1px solid var(--border);
+    background: var(--surface);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .side-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .side-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .side-sub   { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* Controls */
+  .controls { padding: 16px 20px; border-bottom: 1px solid var(--border); display:flex; flex-direction:column; gap:10px; }
+  .ctrl-row { display:flex; align-items:center; gap:8px; }
+  .ctrl-label { font-size:11px; color:var(--muted); width:44px; flex-shrink:0; }
+  select, input[type=text] {
+    flex:1; background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border); border-radius: 6px;
+    color: var(--text); font-size: 12px; padding: 6px 10px;
+    font-family: 'Inter', sans-serif; outline: none;
+  }
+  select:focus, input:focus { border-color: var(--accent); }
+  option { background: #1e293b; }
+
+  /* Result */
+  .result-box {
+    padding: 16px 20px; border-bottom: 1px solid var(--border);
+  }
+  .result-label { font-size:11px; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:.05em; }
+  .result-path {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; line-height: 1.6;
+    color: var(--green);
+    word-break: break-all;
+  }
+  .result-cost {
+    margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--accent);
+  }
+  .result-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-top: 4px;
+  }
+  .badge-info { background: rgba(79,158,255,0.15); color: var(--accent); }
+  .badge-ok   { background: rgba(34,197,94,0.15);  color: var(--green); }
+
+  /* Log */
+  .log { flex:1; overflow-y:auto; padding: 12px 20px; }
+  .log-entry {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; padding: 5px 8px; border-radius: 4px;
+    margin-bottom: 4px; border-left: 3px solid transparent;
+    line-height: 1.5;
+    animation: fadeIn .2s ease;
+  }
+  .log-expand { border-left-color: var(--accent); background: rgba(79,158,255,0.06); }
+  .log-visit  { border-left-color: var(--green);  background: rgba(34,197,94,0.06);  }
+  .log-goal   { border-left-color: var(--yellow); background: rgba(234,179,8,0.10); color: var(--yellow); }
+  .log-info   { border-left-color: var(--muted);  color: var(--muted); }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:none} }
+
+  /* Legend */
+  .legend {
+    padding: 10px 20px;
+    border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .leg-item { display:flex; align-items:center; gap:5px; font-size:10px; color:var(--muted); }
+  .leg-dot  { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+
+  /* progress bar */
+  .progress-wrap { padding: 0 20px 12px; }
+  .progress-bar  { height:3px; background:var(--border); border-radius:2px; overflow:hidden; }
+  .progress-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .3s; }
+
+  /* MiniMax tree */
+  #mmCanvas { width:100%; height:100%; display:block; }
+
+  /* Q4 side extras */
+  .mm-result { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+  .mm-val { font-size: 28px; font-weight: 700; color: var(--green); }
+  .mm-path { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent); margin-top:6px; line-height:1.7; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🇪🇹 Ethiopia AI <span>Search Visualizer</span></div>
+  <nav class="tabs">
+    <button class="tab active" onclick="switchTab(0)">Q1 — BFS / DFS</button>
+    <button class="tab"        onclick="switchTab(1)">Q2 — UCS</button>
+    <button class="tab"        onclick="switchTab(2)">Q3 — A*</button>
+    <button class="tab"        onclick="switchTab(3)">Q4 — MiniMax</button>
+  </nav>
+</header>
+
+<!-- ════════════════════ Q1 / Q2 / Q3 shared layout ════════════════════ -->
+<div class="layout" id="panel-0">
+  <div class="canvas-panel">
+    <canvas id="mainCanvas"></canvas>
+    <div class="canvas-toolbar">
+      <button class="toolbar-btn btn-run"   id="btnRun"   onclick="runAnim()">▶ Run</button>
+      <button class="toolbar-btn btn-step"  id="btnStep"  onclick="stepOnce()">Step</button>
+      <button class="toolbar-btn btn-reset" id="btnReset" onclick="resetAll()">↺ Reset</button>
+      <div class="speed-group">
+        <label>Speed</label>
+        <input type="range" id="speedSlider" min="50" max="1000" value="400">
+      </div>
+    </div>
+  </div>
+  <div class="side">
+    <div class="side-header">
+      <div class="side-title" id="sideTitle">Q1 — BFS &amp; DFS</div>
+      <div class="side-sub"  id="sideSub">Select start/goal then press Run</div>
+    </div>
+    <div class="controls">
+      <div class="ctrl-row">
+        <span class="ctrl-label">Algo</span>
+        <select id="algoSelect" onchange="resetAll()">
+          <option value="bfs">BFS — Breadth-First Search</option>
+          <option value="dfs">DFS — Depth-First Search</option>
+          <option value="ucs">UCS — Uniform Cost Search</option>
+          <option value="astar">A* Search</option>
+        </select>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-label">Start</span>
+        <select id="startSelect" onchange="resetAll()"></select>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-label">Goal</span>
+        <select id="goalSelect" onchange="resetAll()"></select>
+      </div>
+    </div>
+    <div class="result-box">
+      <div class="result-label">Result</div>
+      <div class="result-path" id="rPath">—</div>
+      <div class="result-cost" id="rCost"></div>
+      <div id="rBadges"></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+    </div>
+    <div class="log" id="logBox"></div>
+    <div class="legend">
+      <div class="leg-item"><div class="leg-dot" style="background:#4f9eff"></div>Frontier</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#a855f7"></div>Visited</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#22c55e"></div>Path</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#eab308"></div>Goal</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ Q4 MiniMax layout ════════════════════ -->
+<div class="layout" id="panel-3" style="display:none">
+  <div class="canvas-panel">
+    <canvas id="mmCanvas"></canvas>
+    <div class="canvas-toolbar">
+      <button class="toolbar-btn btn-run"   onclick="mmRun()">▶ Run MiniMax</button>
+      <button class="toolbar-btn btn-reset" onclick="mmReset()">↺ Reset</button>
+    </div>
+  </div>
+  <div class="side">
+    <div class="side-header">
+      <div class="side-title">Q4 — MiniMax Search</div>
+      <div class="side-sub">Adversary (MIN) at root · Agent (MAX) maximises coffee quality</div>
+    </div>
+    <div class="mm-result">
+      <div class="result-label">Best Achievable Coffee Quality</div>
+      <div class="mm-val" id="mmVal">—</div>
+      <div class="mm-path" id="mmPath"></div>
+    </div>
+    <div class="log" id="mmLog"></div>
+    <div class="legend">
+      <div class="leg-item"><div class="leg-dot" style="background:#ef4444"></div>MIN (Adversary)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#4f9eff"></div>MAX (Agent)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#22c55e"></div>Terminal</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#eab308"></div>Optimal path</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  DATA  (loaded via fetch from Python server)
+// ════════════════════════════════════════════════════════
+let G1={}, G2={}, G3={}, G4={}, H3={};
+let positions1={}, positions3={};
+let currentTab=0;
+let animTimer=null, animSteps=[], animIdx=0, isRunning=false;
+
+// Colour palette
+const COL={
+  default:'#1e293b', border:'#334155',
+  frontier:'#4f9eff', visited:'#a855f7',
+  path:'#22c55e', goal:'#eab308', start:'#f97316',
+  edge:'rgba(100,116,139,0.5)', edgePath:'#22c55e',
+  text:'#e2e8f0', textSmall:'#94a3b8'
+};
+
+// ── Load Data ──────────────────────────────────────────
+async function loadData(){
+  const [d1,d2,d3,d4] = await Promise.all([
+    fetch('/data/graph_figure1.json').then(r=>r.json()),
+    fetch('/data/graph_figure2.json').then(r=>r.json()),
+    fetch('/data/graph_figure3.json').then(r=>r.json()),
+    fetch('/data/graph_figure4.json').then(r=>r.json()),
+  ]);
+  G1=d1.edges; G2=d2.edges; G3=d3.edges; H3=d3.heuristics;
+  G4=d4.game_tree;
+
+  // Populate city selects from G1 (unweighted — used for Q1,Q2,Q3)
+  const cities = d1.nodes;
+  ['startSelect','goalSelect'].forEach(id=>{
+    const sel=document.getElementById(id);
+    cities.forEach(c=>{ const o=document.createElement('option'); o.value=o.textContent=c; sel.appendChild(o); });
+  });
+  document.getElementById('startSelect').value='Addis Ababa';
+  document.getElementById('goalSelect').value='Harar';
+
+  // Compute layout positions
+  positions1 = computeLayout(G1);
+  positions3 = computeLayout(G3);
+
+  initCanvas();
+  drawGraph(getCanvas(), getCtx(), G1, positions1, {});
+  mmInit();
+}
+
+// ── Layout: spring / circle fallback ──────────────────
+function computeLayout(graph){
+  const nodes = Object.keys(graph);
+  const W=800, H=700;
+  // Use predefined rough zones to match the real Ethiopia map
+  const MAP={
+    'Addis Ababa':[0.47,0.53],'Adama':[0.52,0.58],'Ambo':[0.38,0.50],
+    'Nekemte':[0.26,0.47],'Gimbi':[0.18,0.43],'Dembi Dolo':[0.12,0.40],
+    'Assosa':[0.09,0.34],'Bedelle':[0.23,0.55],'Gore':[0.17,0.60],
+    'Gambella':[0.08,0.62],'Tepi':[0.14,0.68],'Bonga':[0.20,0.72],
+    'Jimma':[0.27,0.65],'Mezan Teferi':[0.18,0.76],'Dawro':[0.28,0.80],
+    'Wolkite':[0.38,0.58],'Buta Jirra':[0.44,0.60],'Worabe':[0.38,0.66],
+    'Hossana':[0.33,0.70],'Batu':[0.48,0.64],'Assella':[0.55,0.62],
+    'Shashemene':[0.43,0.76],'Hawassa':[0.40,0.82],'Wolaita Sodo':[0.36,0.82],
+    'Arba Minch':[0.33,0.88],'Dilla':[0.40,0.88],'Bule Hora':[0.44,0.92],
+    'Konso':[0.38,0.92],'Yabello':[0.42,0.96],'Moyale':[0.43,1.0],
+    'Dodolla':[0.52,0.76],'Bale':[0.58,0.78],'Goba':[0.64,0.72],
+    'Sof Oumer':[0.70,0.72],'Assasa':[0.55,0.70],'Liben':[0.62,0.84],
+    'Dollo':[0.68,0.84],'Gode':[0.74,0.78],'Kebri Dehar':[0.78,0.68],
+    'Werder':[0.84,0.64],'Dega Habur':[0.80,0.58],'Jijiga':[0.82,0.50],
+    'Babile':[0.78,0.48],'Harar':[0.74,0.46],'Dire Dawa':[0.70,0.50],
+    'Chiro':[0.65,0.52],'Awash':[0.60,0.52],'Matahara':[0.55,0.54],
+    'Debre Birhan':[0.50,0.44],'Debre Sina':[0.50,0.38],'Kemise':[0.52,0.32],
+    'Dessie':[0.54,0.27],'Woldia':[0.56,0.22],'Lalibela':[0.50,0.18],
+    'Debre Tabor':[0.46,0.22],'Alamata':[0.58,0.18],'Sekota':[0.52,0.14],
+    'Mekelle':[0.60,0.14],'Adigrat':[0.63,0.10],'Adwa':[0.57,0.10],
+    'Axum':[0.54,0.08],'Shire':[0.48,0.08],'Humera':[0.42,0.06],
+    'Debarke':[0.44,0.12],'Gondar':[0.40,0.16],'Azezo':[0.38,0.20],
+    'Metema':[0.36,0.10],'Bahir Dar':[0.36,0.26],'Metekel':[0.28,0.26],
+    'Injibara':[0.34,0.30],'Finote Selam':[0.34,0.34],'Debre Markos':[0.38,0.38],
+    'Samara':[0.64,0.28],'Fanti Rasu':[0.66,0.22],'Kilbet Rasu':[0.63,0.16],
+    'Gabi Rasu':[0.62,0.34],'Bench Maji':[0.23,0.86],'Basketo':[0.26,0.86],
+  };
+  const pos={};
+  nodes.forEach(n=>{
+    const m=MAP[n];
+    pos[n]=m ? [m[0]*W, m[1]*H*0.92+20] : [Math.random()*W, Math.random()*H];
+  });
+  return pos;
+}
+
+// ── Canvas helpers ──────────────────────────────────────
+let panX=0,panY=0,zoom=1,dragging=false,lastMX=0,lastMY=0;
+
+function getCanvas(){ return document.getElementById('mainCanvas'); }
+function getCtx()   { return getCanvas().getContext('2d'); }
+
+function initCanvas(){
+  const c=getCanvas();
+  c.width=c.offsetWidth; c.height=c.offsetHeight;
+  c.addEventListener('mousedown',e=>{ dragging=true; lastMX=e.clientX; lastMY=e.clientY; });
+  c.addEventListener('mousemove',e=>{
+    if(!dragging)return;
+    panX+=e.clientX-lastMX; panY+=e.clientY-lastMY;
+    lastMX=e.clientX; lastMY=e.clientY;
+    redraw();
+  });
+  c.addEventListener('mouseup',()=>dragging=false);
+  c.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const f=e.deltaY<0?1.1:0.91;
+    zoom*=f; zoom=Math.min(3,Math.max(0.2,zoom));
+    redraw();
+  });
+  panX=c.width*0.05; panY=c.height*0.02; zoom=0.9;
+}
+
+let currentState={};
+function redraw(){ drawGraph(getCanvas(),getCtx(), activeGraph(), activePos(), currentState); }
+
+function activeGraph(){
+  const a=document.getElementById('algoSelect').value;
+  if(a==='astar') return G3;
+  return G1; // all others use same structure (G2 for costs, but same nodes)
+}
+function activePos(){ return document.getElementById('algoSelect').value==='astar'? positions3 : positions1; }
+
+// ── Draw Graph ──────────────────────────────────────────
+function drawGraph(canvas,ctx,graph,pos,state){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.save();
+  ctx.translate(panX,panY);
+  ctx.scale(zoom,zoom);
+
+  const {visited=new Set(),frontier=new Set(),path=[],start='',goal=''} = state;
+  const pathSet=new Set(path);
+
+  // Draw edges
+  const drawn=new Set();
+  Object.keys(graph).forEach(u=>{
+    const neighbors = Array.isArray(graph[u]) ? graph[u] : Object.keys(graph[u]);
+    neighbors.forEach(v=>{
+      const key=[u,v].sort().join('|');
+      if(drawn.has(key))return; drawn.add(key);
+      const pu=pos[u], pv=pos[v];
+      if(!pu||!pv)return;
+      const onPath = pathSet.has(u)&&pathSet.has(v);
+      ctx.beginPath();
+      ctx.moveTo(pu[0],pu[1]); ctx.lineTo(pv[0],pv[1]);
+      ctx.strokeStyle = onPath ? COL.edgePath : COL.edge;
+      ctx.lineWidth   = onPath ? 3 : 1;
+      ctx.stroke();
+      // weight label
+      if(!Array.isArray(graph[u])){
+        const cost=graph[u][v];
+        const mx=(pu[0]+pv[0])/2, my=(pu[1]+pv[1])/2;
+        ctx.font='bold 9px Inter';
+        ctx.fillStyle='rgba(148,163,184,0.7)';
+        ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillText(cost,mx,my);
+      }
+    });
+  });
+
+  // Draw nodes
+  Object.keys(pos).forEach(n=>{
+    if(!graph[n])return;
+    const [x,y]=pos[n];
+    const r=Number(getComputedStyle(document.documentElement).getPropertyValue('--node-r'))||22;
+    let fill=COL.default, stroke=COL.border, lw=1;
+    if(n===goal)          { fill='#1a1a00'; stroke=COL.goal;     lw=2.5; }
+    if(pathSet.has(n))    { fill='#0d2416'; stroke=COL.path;     lw=2.5; }
+    if(frontier.has(n))   { fill='#0c1f38'; stroke=COL.frontier; lw=2; }
+    if(visited.has(n))    { fill='#1a0f2e'; stroke=COL.visited;  lw=1.5; }
+    if(n===start)         { fill='#1c1408'; stroke=COL.start;    lw=2.5; }
+    if(n===goal && pathSet.has(n)) { stroke=COL.goal; fill='#1a1a00'; lw=3; }
+
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=fill; ctx.fill();
+    ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.stroke();
+
+    // label
+    const label=n.length>10? n.substring(0,9)+'…' : n;
+    ctx.font=`${n===start||n===goal?'bold ':''} 8.5px Inter`;
+    ctx.fillStyle=COL.text; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(label,x,y);
+
+    // heuristic
+    if(H3[n]!==undefined && document.getElementById('algoSelect').value==='astar'){
+      ctx.font='7px Inter'; ctx.fillStyle=COL.goal;
+      ctx.fillText('h='+H3[n],x,y+13);
+    }
+  });
+
+  ctx.restore();
+}
+
+// ════════════════════════════════════════════════════════
+//  ALGORITHMS  (return list of states for animation)
+// ════════════════════════════════════════════════════════
+function bfsSteps(graph,start,goal){
+  const steps=[];
+  const frontier=[[start,[start]]];
+  const visited=new Set();
+  const vis=new Set(), fr=new Set([start]);
+  let found=null;
+  steps.push({visited:new Set(vis),frontier:new Set(fr),path:[],note:`Start BFS from ${start}`});
+  while(frontier.length){
+    const [cur,path]=frontier.shift();
+    fr.delete(cur);
+    if(visited.has(cur)){steps.push({visited:new Set(vis),frontier:new Set(fr),path:[],note:`Skip ${cur} (visited)`,type:'info'});continue;}
+    visited.add(cur); vis.add(cur);
+    steps.push({visited:new Set(vis),frontier:new Set(fr),path:[],note:`Expand: ${cur}`,type:'expand'});
+    if(cur===goal){found=path;break;}
+    const neighbors=Array.isArray(graph[cur])?graph[cur]:Object.keys(graph[cur]);
+    neighbors.forEach(nb=>{
+      if(!vis.has(nb)){ frontier.push([nb,path.concat(nb)]); fr.add(nb); }
+    });
+  }
+  if(found) steps.push({visited:new Set(vis),frontier:new Set(),path:found,note:`✓ Goal reached: ${goal}`,type:'goal'});
+  else      steps.push({visited:new Set(vis),frontier:new Set(),path:[],note:`✗ No path found.`,type:'info'});
+  return steps;
+}
+
+function dfsSteps(graph,start,goal){
+  const steps=[];
+  const stack=[[start,[start]]];
+  const visited=new Set();
+  const vis=new Set(), fr=new Set([start]);
+  let found=null;
+  steps.push({visited:new Set(vis),frontier:new Set(fr),path:[],note:`Start DFS from ${start}`});
+  while(stack.length){
+    const [cur,path]=stack.pop();
+    fr.delete(cur);
+    if(visited.has(cur)){steps.push({visited:new Set(vis),frontier:new Set(fr),path:[],note:`Skip ${cur} (visited)`,type:'info'});continue;}
+    visited.add(cur); vis.add(cur);
+    steps.push({visited:new Set(vis),frontier:new Set(fr),path:[],note:`Expand: ${cur} (depth ${path.length-1})`,type:'expand'});
+    if(cur===goal){found=path;break;}
+    const neighbors=Array.isArray(graph[cur])?graph[cur]:Object.keys(graph[cur]);
+    [...neighbors].reverse().forEach(nb=>{
+      if(!vis.has(nb)){ stack.push([nb,path.concat(nb)]); fr.add(nb); }
+    });
+  }
+  if(found) steps.push({visited:new Set(vis),frontier:new Set(),path:found,note:`✓ Goal reached: ${goal}`,type:'goal'});
+  else      steps.push({visited:new Set(vis),frontier:new Set(),path:[],note:`✗ No path found.`,type:'info'});
+  return steps;
+}
+
+function ucsSteps(graph,start,goal){
+  const steps=[];
+  // min-heap via sorted array
+  let frontier=[[0,start,[start]]];
+  const visited=new Set();
+  const vis=new Set(), fr=new Set([start]);
+  let found=null, finalCost=0;
+  steps.push({visited:new Set(vis),frontier:new Set(fr),path:[],note:`Start UCS from ${start}`});
+  while(frontier.length){
+    frontier.sort((a,b)=>a[0]-b[0]);
+    const [cost,cur,path]=frontier.shift();
+    fr.delete(cur);
+    if(visited.has(cur)){continue;}
+    visited.add(cur); vis.add(cur);
+    steps.push({visited:new Set(vis),frontier:new Set(fr),path:[],note:`Expand: ${cur}  g=${cost}`,type:'expand'});
+    if(cur===goal){found=path;finalCost=cost;break;}
+    const neighbors=graph[cur]||{};
+    Object.entries(neighbors).forEach(([nb,c])=>{
+      if(!vis.has(nb)){ frontier.push([cost+c,nb,path.concat(nb)]); fr.add(nb); }
+    });
+  }
+  if(found) steps.push({visited:new Set(vis),frontier:new Set(),path:found,note:`✓ Goal: ${goal}  cost=${finalCost}`,type:'goal'});
+  else      steps.push({visited:new Set(vis),frontier:new Set(),path:[],note:`✗ No path found.`,type:'info'});
+  return {steps,cost:finalCost};
+}
+
+function astarSteps(graph,heur,start,goal){
+  const steps=[];
+  let frontier=[[heur[start]||0,0,start,[start]]];
+  const visited=new Set();
+  const bestG={[start]:0};
+  const vis=new Set(), fr=new Set([start]);
+  let found=null, finalCost=0;
+  steps.push({visited:new Set(vis),frontier:new Set(fr),path:[],note:`Start A*  h(${start})=${heur[start]||0}`});
+  while(frontier.length){
+    frontier.sort((a,b)=>a[0]-b[0]);
+    const [f,g,cur,path]=frontier.shift();
+    fr.delete(cur);
+    if(visited.has(cur))continue;
+    visited.add(cur); vis.add(cur);
+    steps.push({visited:new Set(vis),frontier:new Set(fr),path:[],note:`Expand: ${cur}  g=${g} h=${heur[cur]||0} f=${f}`,type:'expand'});
+    if(cur===goal){found=path;finalCost=g;break;}
+    const neighbors=graph[cur]||{};
+    Object.entries(neighbors).forEach(([nb,c])=>{
+      const ng=g+c;
+      if(ng<(bestG[nb]??Infinity)){
+        bestG[nb]=ng;
+        const h=heur[nb]||0;
+        frontier.push([ng+h,ng,nb,path.concat(nb)]);
+        fr.add(nb);
+      }
+    });
+  }
+  if(found) steps.push({visited:new Set(vis),frontier:new Set(),path:found,note:`✓ Goal: ${goal}  g=${finalCost}`,type:'goal'});
+  else      steps.push({visited:new Set(vis),frontier:new Set(),path:[],note:`✗ No path found.`,type:'info'});
+  return {steps,cost:finalCost};
+}
+
+// ── Animation Controller ────────────────────────────────
+function buildSteps(){
+  const algo=document.getElementById('algoSelect').value;
+  const start=document.getElementById('startSelect').value;
+  const goal =document.getElementById('goalSelect').value;
+  let res;
+  if(algo==='bfs')   res={steps:bfsSteps(G1,start,goal),cost:null};
+  else if(algo==='dfs') res={steps:dfsSteps(G1,start,goal),cost:null};
+  else if(algo==='ucs') res=ucsSteps(G2,start,goal);
+  else                  res=astarSteps(G3,H3,start,goal);
+  return res;
+}
+
+let buildResult=null;
+
+function resetAll(){
+  clearInterval(animTimer); isRunning=false;
+  animSteps=[]; animIdx=0; currentState={};
+  document.getElementById('rPath').textContent='—';
+  document.getElementById('rCost').textContent='';
+  document.getElementById('rBadges').textContent='';
+  document.getElementById('logBox').innerHTML='';
+  document.getElementById('progFill').style.width='0%';
+  document.getElementById('btnRun').disabled=false;
+  redraw();
+}
+
+function runAnim(){
+  if(isRunning)return;
+  buildResult=buildSteps();
+  animSteps=buildResult.steps;
+  animIdx=0;
+  isRunning=true;
+  document.getElementById('btnRun').disabled=true;
+  const speed=()=>1050-parseInt(document.getElementById('speedSlider').value);
+  animTimer=setInterval(()=>{
+    if(animIdx>=animSteps.length){ clearInterval(animTimer); isRunning=false; return; }
+    applyStep(animSteps[animIdx++]);
+  }, speed());
+}
+
+function stepOnce(){
+  if(!animSteps.length){ buildResult=buildSteps(); animSteps=buildResult.steps; animIdx=0; }
+  if(animIdx<animSteps.length) applyStep(animSteps[animIdx++]);
+}
+
+function applyStep(s){
+  const start=document.getElementById('startSelect').value;
+  const goal =document.getElementById('goalSelect').value;
+  currentState={...s,start,goal};
+  redraw();
+  // log
+  const log=document.getElementById('logBox');
+  const div=document.createElement('div');
+  div.className='log-entry '+(s.type==='expand'?'log-expand':s.type==='goal'?'log-goal':s.type==='visit'?'log-visit':'log-info');
+  div.textContent=s.note;
+  log.appendChild(div);
+  log.scrollTop=log.scrollHeight;
+  // progress
+  document.getElementById('progFill').style.width=(animIdx/animSteps.length*100)+'%';
+  // result
+  if(s.path&&s.path.length){
+    document.getElementById('rPath').textContent=s.path.join(' → ');
+    const cost=buildResult?.cost;
+    const algo=document.getElementById('algoSelect').value;
+    if(cost!==null&&cost!==undefined&&algo!=='bfs'&&algo!=='dfs')
+      document.getElementById('rCost').textContent=`Total cost: ${cost}`;
+    else
+      document.getElementById('rCost').textContent=`Edges: ${s.path.length-1}`;
+    document.getElementById('rBadges').innerHTML=
+      `<span class="result-badge badge-ok">✓ Path Found</span>
+       <span class="result-badge badge-info">${s.path.length} nodes</span>`;
+  }
+}
+
+// ════════════════════════════════════════════════════════
+//  Q4 — MiniMax
+// ════════════════════════════════════════════════════════
+const MM_COL={
+  min:'#ef4444', max:'#4f9eff', terminal:'#22c55e',
+  highlight:'#eab308', edge:'rgba(100,116,139,0.5)',
+  text:'#e2e8f0', textDark:'#0a0e1a'
+};
+
+let mmPos={}, mmOptPath=new Set(), mmEvalOrder=[], mmAnimIdx=0, mmTimer=null, mmRunning=false;
+
+function mmInit(){
+  // Layout the game tree
+  const tree=G4;
+  const root=Object.keys(tree).find(k=>tree[k])||'Addis Ababa';
+  layoutTree(tree,root,null,0,1,{});
+  mmDraw(new Set(),new Set());
+}
+
+let mmDepths={};
+function layoutTree(tree,node,parent,depth,slot,slots){
+  // BFS to get levels then spread
+  mmDepths={};
+  const queue=[{n:node,d:0}]; const visited=new Set();
+  while(queue.length){
+    const {n,d}=queue.shift();
+    if(visited.has(n))continue;
+    visited.add(n);
+    if(!mmDepths[d])mmDepths[d]=[];
+    mmDepths[d].push(n);
+    (tree[n]?.children||[]).forEach(c=>queue.push({n:c,d:d+1}));
+  }
+  const C=document.getElementById('mmCanvas');
+  const W=C.width||800, H=C.height||600;
+  const levels=Object.keys(mmDepths).length;
+  const lh=Math.min(120,H/(levels+1));
+  Object.keys(mmDepths).forEach(d=>{
+    const nodes=mmDepths[d];
+    const n=nodes.length;
+    nodes.forEach((node,i)=>{
+      const x=(i+1)*(W/(n+1));
+      const y=(parseInt(d)+1)*lh;
+      mmPos[node]=[x,y];
+    });
+  });
+}
+
+function mmDraw(visited,optPath){
+  const canvas=document.getElementById('mmCanvas');
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.save();
+  const tree=G4;
+
+  // edges
+  Object.keys(tree).forEach(u=>{
+    if(!mmPos[u])return;
+    (tree[u]?.children||[]).forEach(v=>{
+      if(!mmPos[v])return;
+      const onOpt=optPath.has(u)&&optPath.has(v);
+      ctx.beginPath();
+      ctx.moveTo(mmPos[u][0],mmPos[u][1]);
+      ctx.lineTo(mmPos[v][0],mmPos[v][1]);
+      ctx.strokeStyle=onOpt?MM_COL.highlight:MM_COL.edge;
+      ctx.lineWidth=onOpt?3:1.5; ctx.stroke();
+    });
+  });
+
+  // nodes
+  Object.keys(mmPos).forEach(n=>{
+    if(!tree[n])return;
+    const [x,y]=mmPos[n];
+    const info=tree[n];
+    const r=info.type==='terminal'?18:24;
+    let fill, stroke;
+    if(optPath.has(n))      { fill='rgba(234,179,8,0.15)'; stroke=MM_COL.highlight; }
+    else if(visited.has(n)) { fill='rgba(79,158,255,0.10)'; stroke='#334155'; }
+    else                    { fill='#1e293b'; stroke='#334155'; }
+    if(info.type==='min')      stroke=MM_COL.min;
+    if(info.type==='max')      stroke=MM_COL.max;
+    if(info.type==='terminal') stroke=MM_COL.terminal;
+    if(optPath.has(n))         stroke=MM_COL.highlight;
+
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=fill; ctx.fill();
+    ctx.strokeStyle=stroke; ctx.lineWidth=optPath.has(n)?3:2; ctx.stroke();
+
+    // text
+    const lbl=n.length>10?n.slice(0,9)+'…':n;
+    ctx.font='bold 8px Inter'; ctx.fillStyle=MM_COL.text;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(lbl,x,y+(info.type==='terminal'?-4:0));
+
+    if(info.type==='terminal'){
+      ctx.font='bold 10px Inter'; ctx.fillStyle=MM_COL.highlight;
+      ctx.fillText(info.value+'/10',x,y+7);
+    } else {
+      ctx.font='9px Inter';
+      ctx.fillStyle=info.type==='min'?MM_COL.min:MM_COL.max;
+      ctx.fillText(info.type.toUpperCase(),x,y+13);
+    }
+  });
+
+  ctx.restore();
+}
+
+function mmMinimax(node,isMax){
+  const info=G4[node];
+  if(info.type==='terminal') return {val:info.value,path:[node]};
+  if(isMax){
+    let best=-Infinity,bestPath=null;
+    for(const c of info.children){
+      const r=mmMinimax(c,false);
+      if(r.val>best){best=r.val;bestPath=[node,...r.path];}
+    }
+    return {val:best,path:bestPath};
+  } else {
+    let best=Infinity,bestPath=null;
+    for(const c of info.children){
+      const r=mmMinimax(c,true);
+      if(r.val<best){best=r.val;bestPath=[node,...r.path];}
+    }
+    return {val:best,path:bestPath};
+  }
+}
+
+function mmRun(){
+  const tree=G4;
+  const root='Addis Ababa';
+  const isMaxRoot=(tree[root]?.type==='max');
+  const result=mmMinimax(root,isMaxRoot);
+  const opt=new Set(result.path);
+  document.getElementById('mmVal').textContent=result.val+'/10 ☕';
+  document.getElementById('mmPath').textContent='Path: '+result.path.join(' → ');
+
+  // Animate through nodes
+  let evalOrder=[];
+  function dfs(n,isM){
+    const info=G4[n];
+    evalOrder.push(n);
+    if(info.type!=='terminal')
+      for(const c of info.children) dfs(c,!isM);
+  }
+  dfs(root,isMaxRoot);
+
+  const log=document.getElementById('mmLog');
+  log.innerHTML='';
+  const visited=new Set();
+  let i=0;
+  mmTimer=setInterval(()=>{
+    if(i>=evalOrder.length){ clearInterval(mmTimer); log.innerHTML+='<div class="log-entry log-goal">✓ MiniMax complete. Best = '+result.val+'/10</div>'; return;}
+    const n=evalOrder[i++];
+    visited.add(n);
+    mmDraw(visited,opt);
+    const info=G4[n];
+    const div=document.createElement('div');
+    div.className='log-entry '+(info.type==='terminal'?'log-goal':info.type==='max'?'log-expand':'log-visit');
+    div.textContent=info.type==='terminal'
+      ? `Terminal: ${n} = ${info.value}/10`
+      : `${info.type.toUpperCase()}: ${n}`;
+    log.appendChild(div);
+    log.scrollTop=log.scrollHeight;
+  },220);
+}
+
+function mmReset(){
+  clearInterval(mmTimer);
+  document.getElementById('mmVal').textContent='—';
+  document.getElementById('mmPath').textContent='';
+  document.getElementById('mmLog').innerHTML='';
+  mmDraw(new Set(),new Set());
+}
+
+// ════════════════════════════════════════════════════════
+//  TAB SWITCHING
+// ════════════════════════════════════════════════════════
+function switchTab(idx){
+  currentTab=idx;
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  document.getElementById('panel-0').style.display=idx===3?'none':'grid';
+  document.getElementById('panel-3').style.display=idx===3?'grid':'none';
+
+  if(idx===3){
+    // resize mmCanvas
+    setTimeout(()=>{
+      const c=document.getElementById('mmCanvas');
+      c.width=c.offsetWidth; c.height=c.offsetHeight;
+      layoutTree(G4,'Addis Ababa',null,0,1,{});
+      mmDraw(new Set(),new Set());
+    },50);
+    return;
+  }
+
+  const algo=idx===0?'bfs':idx===1?'ucs':'astar';
+  document.getElementById('algoSelect').value=algo;
+
+  const titles=['Q1 — BFS & DFS','Q2 — Uniform Cost Search','Q3 — A* Search'];
+  const subs=[
+    'BFS (Queue/FIFO) vs DFS (Stack/LIFO)',
+    'Priority queue ordered by path cost g(n)',
+    'f(n) = g(n) + h(n) — heuristic values shown inside nodes'
+  ];
+  document.getElementById('sideTitle').textContent=titles[idx]||'';
+  document.getElementById('sideSub').textContent=subs[idx]||'';
+
+  resetAll();
+  setTimeout(()=>{
+    const c=getCanvas();
+    c.width=c.offsetWidth; c.height=c.offsetHeight;
+    panX=c.width*0.05; panY=c.height*0.02; zoom=0.9;
+    redraw();
+  },50);
+}
+
+// ── Boot ───────────────────────────────────────────────
+window.addEventListener('load',()=>{
+  loadData().catch(e=>{
+    document.body.innerHTML='<div style="color:#ef4444;padding:40px;font-family:monospace">Error loading data: '+e.message+'<br>Make sure the Python server is running.</div>';
+  });
+});
+window.addEventListener('resize',()=>{
+  if(currentTab!==3){ const c=getCanvas(); c.width=c.offsetWidth; c.height=c.offsetHeight; redraw(); }
+  else { const c=document.getElementById('mmCanvas'); c.width=c.offsetWidth; c.height=c.offsetHeight; layoutTree(G4,'Addis Ababa',null,0,1,{}); mmDraw(new Set(),new Set()); }
+});
+</script>
+</body>
+</html>

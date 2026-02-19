@@ -1,0 +1,469 @@
+{
+  "description": "Figure 1: State space graph for Traveling Ethiopia Search Problem (unweighted)",
+  "nodes": [
+    "Addis Ababa",
+    "Adama",
+    "Ambo",
+    "Nekemte",
+    "Gimbi",
+    "Dembi Dolo",
+    "Assosa",
+    "Debre Markos",
+    "Finote Selam",
+    "Injibara",
+    "Bahir Dar",
+    "Metekel",
+    "Azezo",
+    "Gondar",
+    "Debarke",
+    "Metema",
+    "Shire",
+    "Humera",
+    "Axum",
+    "Adwa",
+    "Adigrat",
+    "Mekelle",
+    "Sekota",
+    "Debre Tabor",
+    "Lalibela",
+    "Alamata",
+    "Woldia",
+    "Samara",
+    "Fanti Rasu",
+    "Kilbet Rasu",
+    "Dessie",
+    "Kemise",
+    "Debre Sina",
+    "Debre Birhan",
+    "Gabi Rasu",
+    "Matahara",
+    "Awash",
+    "Chiro",
+    "Dire Dawa",
+    "Harar",
+    "Babile",
+    "Jijiga",
+    "Dega Habur",
+    "Batu",
+    "Assella",
+    "Buta Jirra",
+    "Wolkite",
+    "Worabe",
+    "Hossana",
+    "Shashemene",
+    "Hawassa",
+    "Wolaita Sodo",
+    "Dawro",
+    "Arba Minch",
+    "Basketo",
+    "Bench Maji",
+    "Bonga",
+    "Jimma",
+    "Bedelle",
+    "Gore",
+    "Tepi",
+    "Gambella",
+    "Mezan Teferi",
+    "Dilla",
+    "Bule Hora",
+    "Konso",
+    "Yabello",
+    "Moyale",
+    "Dodolla",
+    "Bale",
+    "Goba",
+    "Sof Oumer",
+    "Assasa",
+    "Liben",
+    "Dollo",
+    "Gode",
+    "Kebri Dehar",
+    "Werder"
+  ],
+  "edges": {
+    "Addis Ababa": [
+      "Adama",
+      "Ambo",
+      "Debre Birhan"
+    ],
+    "Adama": [
+      "Addis Ababa",
+      "Matahara",
+      "Batu",
+      "Buta Jirra"
+    ],
+    "Ambo": [
+      "Addis Ababa",
+      "Nekemte",
+      "Wolkite"
+    ],
+    "Nekemte": [
+      "Ambo",
+      "Gimbi",
+      "Bedelle"
+    ],
+    "Gimbi": [
+      "Nekemte",
+      "Dembi Dolo",
+      "Assosa"
+    ],
+    "Dembi Dolo": [
+      "Gimbi",
+      "Assosa",
+      "Gore"
+    ],
+    "Assosa": [
+      "Gimbi",
+      "Dembi Dolo"
+    ],
+    "Bedelle": [
+      "Nekemte",
+      "Jimma",
+      "Gore"
+    ],
+    "Gore": [
+      "Bedelle",
+      "Dembi Dolo",
+      "Tepi",
+      "Gambella"
+    ],
+    "Gambella": [
+      "Gore",
+      "Tepi"
+    ],
+    "Tepi": [
+      "Gore",
+      "Gambella",
+      "Mezan Teferi",
+      "Bonga",
+      "Jimma"
+    ],
+    "Mezan Teferi": [
+      "Tepi",
+      "Bonga",
+      "Dawro"
+    ],
+    "Bonga": [
+      "Tepi",
+      "Mezan Teferi",
+      "Jimma"
+    ],
+    "Jimma": [
+      "Nekemte",
+      "Bedelle",
+      "Bonga",
+      "Tepi",
+      "Wolkite",
+      "Hossana"
+    ],
+    "Wolkite": [
+      "Ambo",
+      "Jimma",
+      "Worabe",
+      "Hossana",
+      "Buta Jirra"
+    ],
+    "Buta Jirra": [
+      "Adama",
+      "Wolkite",
+      "Batu"
+    ],
+    "Worabe": [
+      "Wolkite",
+      "Hossana",
+      "Shashemene"
+    ],
+    "Hossana": [
+      "Jimma",
+      "Wolkite",
+      "Worabe",
+      "Wolaita Sodo",
+      "Shashemene"
+    ],
+    "Batu": [
+      "Adama",
+      "Buta Jirra",
+      "Assella",
+      "Shashemene"
+    ],
+    "Assella": [
+      "Batu",
+      "Assasa"
+    ],
+    "Shashemene": [
+      "Worabe",
+      "Hossana",
+      "Batu",
+      "Hawassa",
+      "Dodolla",
+      "Assasa"
+    ],
+    "Hawassa": [
+      "Shashemene",
+      "Wolaita Sodo",
+      "Dilla"
+    ],
+    "Wolaita Sodo": [
+      "Hossana",
+      "Hawassa",
+      "Dawro",
+      "Arba Minch"
+    ],
+    "Dawro": [
+      "Wolaita Sodo",
+      "Mezan Teferi",
+      "Basketo"
+    ],
+    "Basketo": [
+      "Dawro",
+      "Bench Maji",
+      "Arba Minch"
+    ],
+    "Bench Maji": [
+      "Basketo",
+      "Dawro"
+    ],
+    "Arba Minch": [
+      "Wolaita Sodo",
+      "Basketo",
+      "Konso"
+    ],
+    "Konso": [
+      "Arba Minch",
+      "Yabello",
+      "Bule Hora"
+    ],
+    "Dilla": [
+      "Hawassa",
+      "Bule Hora"
+    ],
+    "Bule Hora": [
+      "Dilla",
+      "Konso",
+      "Yabello"
+    ],
+    "Yabello": [
+      "Konso",
+      "Bule Hora",
+      "Moyale"
+    ],
+    "Moyale": [
+      "Yabello"
+    ],
+    "Dodolla": [
+      "Shashemene",
+      "Bale"
+    ],
+    "Bale": [
+      "Dodolla",
+      "Goba",
+      "Liben",
+      "Sof Oumer"
+    ],
+    "Goba": [
+      "Bale",
+      "Assasa",
+      "Sof Oumer",
+      "Kebri Dehar"
+    ],
+    "Sof Oumer": [
+      "Bale",
+      "Goba",
+      "Kebri Dehar"
+    ],
+    "Assasa": [
+      "Assella",
+      "Shashemene",
+      "Goba"
+    ],
+    "Kebri Dehar": [
+      "Goba",
+      "Sof Oumer",
+      "Werder",
+      "Dega Habur",
+      "Gode"
+    ],
+    "Werder": [
+      "Kebri Dehar"
+    ],
+    "Dega Habur": [
+      "Kebri Dehar",
+      "Jijiga"
+    ],
+    "Gode": [
+      "Kebri Dehar",
+      "Dollo"
+    ],
+    "Dollo": [
+      "Gode",
+      "Liben"
+    ],
+    "Liben": [
+      "Bale",
+      "Dollo"
+    ],
+    "Matahara": [
+      "Adama",
+      "Awash"
+    ],
+    "Awash": [
+      "Matahara",
+      "Chiro"
+    ],
+    "Chiro": [
+      "Awash",
+      "Dire Dawa"
+    ],
+    "Dire Dawa": [
+      "Chiro",
+      "Harar",
+      "Jijiga"
+    ],
+    "Harar": [
+      "Dire Dawa",
+      "Babile"
+    ],
+    "Babile": [
+      "Harar",
+      "Jijiga"
+    ],
+    "Jijiga": [
+      "Dire Dawa",
+      "Babile",
+      "Dega Habur"
+    ],
+    "Debre Birhan": [
+      "Addis Ababa",
+      "Debre Sina"
+    ],
+    "Debre Sina": [
+      "Debre Birhan",
+      "Kemise",
+      "Debre Markos"
+    ],
+    "Kemise": [
+      "Debre Sina",
+      "Dessie"
+    ],
+    "Dessie": [
+      "Kemise",
+      "Woldia"
+    ],
+    "Woldia": [
+      "Dessie",
+      "Lalibela",
+      "Alamata",
+      "Samara"
+    ],
+    "Lalibela": [
+      "Debre Tabor",
+      "Woldia"
+    ],
+    "Alamata": [
+      "Woldia",
+      "Mekelle",
+      "Sekota",
+      "Debre Tabor"
+    ],
+    "Debre Tabor": [
+      "Lalibela",
+      "Bahir Dar",
+      "Alamata",
+      "Debre Markos"
+    ],
+    "Samara": [
+      "Woldia",
+      "Fanti Rasu",
+      "Gabi Rasu"
+    ],
+    "Fanti Rasu": [
+      "Samara",
+      "Kilbet Rasu"
+    ],
+    "Kilbet Rasu": [
+      "Fanti Rasu",
+      "Mekelle"
+    ],
+    "Gabi Rasu": [
+      "Samara",
+      "Debre Sina"
+    ],
+    "Mekelle": [
+      "Alamata",
+      "Kilbet Rasu",
+      "Sekota",
+      "Adigrat",
+      "Adwa"
+    ],
+    "Sekota": [
+      "Mekelle",
+      "Alamata",
+      "Debre Tabor"
+    ],
+    "Adigrat": [
+      "Mekelle",
+      "Adwa"
+    ],
+    "Adwa": [
+      "Adigrat",
+      "Mekelle",
+      "Axum",
+      "Shire"
+    ],
+    "Axum": [
+      "Adwa",
+      "Shire"
+    ],
+    "Shire": [
+      "Axum",
+      "Adwa",
+      "Humera",
+      "Debarke"
+    ],
+    "Humera": [
+      "Shire",
+      "Metema"
+    ],
+    "Debarke": [
+      "Shire",
+      "Gondar"
+    ],
+    "Gondar": [
+      "Debarke",
+      "Metema",
+      "Azezo"
+    ],
+    "Azezo": [
+      "Gondar",
+      "Bahir Dar"
+    ],
+    "Metema": [
+      "Humera",
+      "Gondar"
+    ],
+    "Bahir Dar": [
+      "Azezo",
+      "Metekel",
+      "Injibara",
+      "Debre Tabor",
+      "Debre Markos"
+    ],
+    "Metekel": [
+      "Bahir Dar"
+    ],
+    "Injibara": [
+      "Bahir Dar",
+      "Finote Selam"
+    ],
+    "Finote Selam": [
+      "Injibara",
+      "Debre Markos"
+    ],
+    "Debre Markos": [
+      "Finote Selam",
+      "Debre Sina",
+      "Bahir Dar",
+      "Debre Tabor"
+    ]
+  }
+}

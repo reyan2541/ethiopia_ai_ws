@@ -1,0 +1,459 @@
+{
+  "description": "Figure 5: Relaxed state space graph for Traveling Ethiopia Search Problem",
+  "total_cities": 35,
+  "nodes": [
+    "Addis Ababa",
+    "Adama",
+    "Ambo",
+    "Nekemte",
+    "Gimbi",
+    "Dembi Dolo",
+    "Bedelle",
+    "Gore",
+    "Gambella",
+    "Tepi",
+    "Bonga",
+    "Jimma",
+    "Mezan Teferi",
+    "Dawro",
+    "Wolkite",
+    "Buta Jirra",
+    "Hossana",
+    "Worabe",
+    "Batu",
+    "Assella",
+    "Shashemene",
+    "Hawassa",
+    "Wolaita Sodo",
+    "Arba Minch",
+    "Dilla",
+    "Dodolla",
+    "Bale",
+    "Assasa",
+    "Goba",
+    "Sof Oumer",
+    "Debre Birhan",
+    "Matahara",
+    "Awash",
+    "Chiro",
+    "Dire Dawa",
+    "Harar",
+    "Babile",
+    "Jijiga",
+    "Dega Habur",
+    "Kebri Dehar",
+    "Gode"
+  ],
+  "edges": {
+    "Addis Ababa": [
+      "Adama",
+      "Ambo",
+      "Debre Birhan"
+    ],
+    "Adama": [
+      "Addis Ababa",
+      "Matahara",
+      "Buta Jirra",
+      "Batu"
+    ],
+    "Ambo": [
+      "Addis Ababa",
+      "Nekemte",
+      "Wolkite"
+    ],
+    "Nekemte": [
+      "Ambo",
+      "Gimbi",
+      "Bedelle"
+    ],
+    "Gimbi": [
+      "Nekemte",
+      "Dembi Dolo"
+    ],
+    "Dembi Dolo": [
+      "Gimbi",
+      "Gore"
+    ],
+    "Bedelle": [
+      "Nekemte",
+      "Jimma",
+      "Gore"
+    ],
+    "Gore": [
+      "Bedelle",
+      "Dembi Dolo",
+      "Tepi",
+      "Gambella"
+    ],
+    "Gambella": [
+      "Gore",
+      "Tepi"
+    ],
+    "Tepi": [
+      "Gore",
+      "Gambella",
+      "Bonga",
+      "Jimma",
+      "Mezan Teferi"
+    ],
+    "Bonga": [
+      "Tepi",
+      "Jimma",
+      "Mezan Teferi"
+    ],
+    "Jimma": [
+      "Nekemte",
+      "Bedelle",
+      "Bonga",
+      "Tepi",
+      "Wolkite",
+      "Hossana"
+    ],
+    "Mezan Teferi": [
+      "Tepi",
+      "Bonga",
+      "Dawro"
+    ],
+    "Dawro": [
+      "Mezan Teferi",
+      "Wolaita Sodo"
+    ],
+    "Wolkite": [
+      "Ambo",
+      "Jimma",
+      "Worabe",
+      "Hossana",
+      "Buta Jirra"
+    ],
+    "Buta Jirra": [
+      "Adama",
+      "Wolkite",
+      "Batu"
+    ],
+    "Hossana": [
+      "Jimma",
+      "Wolkite",
+      "Worabe",
+      "Wolaita Sodo",
+      "Shashemene"
+    ],
+    "Worabe": [
+      "Wolkite",
+      "Hossana",
+      "Shashemene"
+    ],
+    "Batu": [
+      "Adama",
+      "Buta Jirra",
+      "Assella",
+      "Shashemene"
+    ],
+    "Assella": [
+      "Batu",
+      "Assasa"
+    ],
+    "Shashemene": [
+      "Worabe",
+      "Hossana",
+      "Batu",
+      "Hawassa",
+      "Dodolla",
+      "Assasa"
+    ],
+    "Hawassa": [
+      "Shashemene",
+      "Wolaita Sodo",
+      "Dilla"
+    ],
+    "Wolaita Sodo": [
+      "Hossana",
+      "Hawassa",
+      "Dawro",
+      "Arba Minch"
+    ],
+    "Arba Minch": [
+      "Wolaita Sodo"
+    ],
+    "Dilla": [
+      "Hawassa"
+    ],
+    "Dodolla": [
+      "Shashemene",
+      "Bale"
+    ],
+    "Bale": [
+      "Dodolla",
+      "Goba",
+      "Sof Oumer"
+    ],
+    "Assasa": [
+      "Assella",
+      "Shashemene",
+      "Goba"
+    ],
+    "Goba": [
+      "Bale",
+      "Assasa",
+      "Sof Oumer",
+      "Kebri Dehar"
+    ],
+    "Sof Oumer": [
+      "Bale",
+      "Goba",
+      "Kebri Dehar"
+    ],
+    "Debre Birhan": [
+      "Addis Ababa"
+    ],
+    "Matahara": [
+      "Adama",
+      "Awash"
+    ],
+    "Awash": [
+      "Matahara",
+      "Chiro"
+    ],
+    "Chiro": [
+      "Awash",
+      "Dire Dawa"
+    ],
+    "Dire Dawa": [
+      "Chiro",
+      "Harar",
+      "Jijiga"
+    ],
+    "Harar": [
+      "Dire Dawa",
+      "Babile"
+    ],
+    "Babile": [
+      "Harar",
+      "Jijiga"
+    ],
+    "Jijiga": [
+      "Dire Dawa",
+      "Babile",
+      "Dega Habur"
+    ],
+    "Dega Habur": [
+      "Jijiga",
+      "Kebri Dehar"
+    ],
+    "Kebri Dehar": [
+      "Dega Habur",
+      "Goba",
+      "Sof Oumer",
+      "Gode"
+    ],
+    "Gode": [
+      "Kebri Dehar"
+    ]
+  },
+  "coordinates": {
+    "Addis Ababa": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0
+    },
+    "Adama": {
+      "x": 2.0,
+      "y": -1.0,
+      "z": 0
+    },
+    "Ambo": {
+      "x": -2.0,
+      "y": 0.5,
+      "z": 0
+    },
+    "Nekemte": {
+      "x": -4.5,
+      "y": 1.0,
+      "z": 0
+    },
+    "Gimbi": {
+      "x": -5.5,
+      "y": 2.0,
+      "z": 0
+    },
+    "Dembi Dolo": {
+      "x": -7.0,
+      "y": 1.5,
+      "z": 0
+    },
+    "Bedelle": {
+      "x": -4.0,
+      "y": -0.5,
+      "z": 0
+    },
+    "Gore": {
+      "x": -6.0,
+      "y": -1.5,
+      "z": 0
+    },
+    "Gambella": {
+      "x": -8.0,
+      "y": -2.0,
+      "z": 0
+    },
+    "Tepi": {
+      "x": -6.5,
+      "y": -3.0,
+      "z": 0
+    },
+    "Bonga": {
+      "x": -5.0,
+      "y": -3.5,
+      "z": 0
+    },
+    "Jimma": {
+      "x": -4.0,
+      "y": -3.0,
+      "z": 0
+    },
+    "Mezan Teferi": {
+      "x": -5.5,
+      "y": -4.5,
+      "z": 0
+    },
+    "Dawro": {
+      "x": -4.0,
+      "y": -5.5,
+      "z": 0
+    },
+    "Wolkite": {
+      "x": -1.5,
+      "y": -2.0,
+      "z": 0
+    },
+    "Buta Jirra": {
+      "x": 0.5,
+      "y": -2.0,
+      "z": 0
+    },
+    "Hossana": {
+      "x": -2.5,
+      "y": -4.0,
+      "z": 0
+    },
+    "Worabe": {
+      "x": -1.0,
+      "y": -3.5,
+      "z": 0
+    },
+    "Batu": {
+      "x": 1.5,
+      "y": -2.5,
+      "z": 0
+    },
+    "Assella": {
+      "x": 3.0,
+      "y": -2.0,
+      "z": 0
+    },
+    "Shashemene": {
+      "x": 0.0,
+      "y": -5.0,
+      "z": 0
+    },
+    "Hawassa": {
+      "x": -1.0,
+      "y": -6.0,
+      "z": 0
+    },
+    "Wolaita Sodo": {
+      "x": -2.5,
+      "y": -6.0,
+      "z": 0
+    },
+    "Arba Minch": {
+      "x": -3.0,
+      "y": -7.5,
+      "z": 0
+    },
+    "Dilla": {
+      "x": -1.0,
+      "y": -7.5,
+      "z": 0
+    },
+    "Dodolla": {
+      "x": 2.0,
+      "y": -6.0,
+      "z": 0
+    },
+    "Bale": {
+      "x": 3.5,
+      "y": -6.5,
+      "z": 0
+    },
+    "Assasa": {
+      "x": 3.0,
+      "y": -5.0,
+      "z": 0
+    },
+    "Goba": {
+      "x": 5.0,
+      "y": -5.5,
+      "z": 0
+    },
+    "Sof Oumer": {
+      "x": 6.0,
+      "y": -5.5,
+      "z": 0
+    },
+    "Debre Birhan": {
+      "x": 1.0,
+      "y": 2.0,
+      "z": 0
+    },
+    "Matahara": {
+      "x": 3.0,
+      "y": -0.5,
+      "z": 0
+    },
+    "Awash": {
+      "x": 4.5,
+      "y": 0.0,
+      "z": 0
+    },
+    "Chiro": {
+      "x": 5.5,
+      "y": 1.0,
+      "z": 0
+    },
+    "Dire Dawa": {
+      "x": 6.5,
+      "y": 1.5,
+      "z": 0
+    },
+    "Harar": {
+      "x": 7.5,
+      "y": 1.0,
+      "z": 0
+    },
+    "Babile": {
+      "x": 8.5,
+      "y": 0.5,
+      "z": 0
+    },
+    "Jijiga": {
+      "x": 9.0,
+      "y": 1.0,
+      "z": 0
+    },
+    "Dega Habur": {
+      "x": 8.5,
+      "y": -2.0,
+      "z": 0
+    },
+    "Kebri Dehar": {
+      "x": 9.0,
+      "y": -4.5,
+      "z": 0
+    },
+    "Gode": {
+      "x": 9.5,
+      "y": -6.5,
+      "z": 0
+    }
+  }
+}

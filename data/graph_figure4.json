@@ -1,0 +1,143 @@
+{
+  "description": "Figure 4: Adversarial Traveling Ethiopia Search Problem. Agent (MAX) wants best coffee quality. Adversary (MIN) opposes.",
+  "root": "Addis Ababa",
+  "game_tree": {
+    "Addis Ababa": {
+      "type": "min",
+      "children": [
+        "Gedo",
+        "Ambo",
+        "Adama"
+      ]
+    },
+    "Gedo": {
+      "type": "max",
+      "children": [
+        "Shambu",
+        "Fincha",
+        "Nekemte"
+      ]
+    },
+    "Shambu": {
+      "type": "terminal",
+      "value": 4,
+      "description": "Poor quality coffee"
+    },
+    "Fincha": {
+      "type": "terminal",
+      "value": 5,
+      "description": "Medium quality coffee"
+    },
+    "Nekemte": {
+      "type": "min",
+      "children": [
+        "Gimbi",
+        "Limu"
+      ]
+    },
+    "Gimbi": {
+      "type": "terminal",
+      "value": 8,
+      "description": "Very good quality coffee"
+    },
+    "Limu": {
+      "type": "terminal",
+      "value": 8,
+      "description": "Very good quality coffee"
+    },
+    "Ambo": {
+      "type": "max",
+      "children": [
+        "Buta Jirra",
+        "Wolkite"
+      ]
+    },
+    "Buta Jirra": {
+      "type": "min",
+      "children": [
+        "Worabe"
+      ]
+    },
+    "Wolkite": {
+      "type": "min",
+      "children": [
+        "Hossana",
+        "Durame",
+        "Bench Naji"
+      ]
+    },
+    "Worabe": {
+      "type": "max",
+      "children": [
+        "Tepi",
+        "Kaffa"
+      ]
+    },
+    "Hossana": {
+      "type": "terminal",
+      "value": 6,
+      "description": "Good quality coffee"
+    },
+    "Durame": {
+      "type": "terminal",
+      "value": 5,
+      "description": "Medium quality coffee"
+    },
+    "Bench Naji": {
+      "type": "terminal",
+      "value": 5,
+      "description": "Medium quality coffee"
+    },
+    "Tepi": {
+      "type": "terminal",
+      "value": 6,
+      "description": "Good quality coffee"
+    },
+    "Kaffa": {
+      "type": "terminal",
+      "value": 7,
+      "description": "Good quality coffee"
+    },
+    "Adama": {
+      "type": "max",
+      "children": [
+        "Mojo",
+        "Dire Dawa"
+      ]
+    },
+    "Mojo": {
+      "type": "min",
+      "children": [
+        "Dilla",
+        "Kaffa-via-Mojo"
+      ]
+    },
+    "Dilla": {
+      "type": "terminal",
+      "value": 9,
+      "description": "Excellent quality coffee"
+    },
+    "Kaffa-via-Mojo": {
+      "type": "terminal",
+      "value": 7,
+      "description": "Good quality coffee"
+    },
+    "Dire Dawa": {
+      "type": "min",
+      "children": [
+        "Harar",
+        "Chiro"
+      ]
+    },
+    "Harar": {
+      "type": "terminal",
+      "value": 10,
+      "description": "Outstanding quality coffee"
+    },
+    "Chiro": {
+      "type": "terminal",
+      "value": 6,
+      "description": "Good quality coffee"
+    }
+  }
+}
