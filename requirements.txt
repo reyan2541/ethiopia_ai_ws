@@ -1,0 +1,6 @@
+# No external pip dependencies required for core logic (Q1-Q4)
+# and the interactive visualizer (uses stdlib http.server).
+
+# Optional for development:
+# pytest
+# black

@@ -3,6 +3,8 @@
 An AI course project implementing various search algorithms on Ethiopian cities
 state-space graphs. All **five questions** are fully implemented and ready to present.
 
+> **Note**: See [REQUIREMENTS.md](./REQUIREMENTS.md) for environment setup and dependencies.
+
 ---
 
 ## Project Structure
@@ -10,8 +12,11 @@ state-space graphs. All **five questions** are fully implemented and ready to pr
 ```
 ethiopia_ai_ws/
 ├── README.md                           ← This file
+├── requirements.txt                    ← Python dependencies
+├── visualizer.py                       ← GUI Server (Flask-free)
 ├── run_all.py                          ← One-click runner for Q1–Q4
 ├── Figures/                            ← Problem figures (Figures 1–5)
+├── gui/                                ← Visualizer Frontend (HTML/JS)
 ├── data/                               ← Graph data in JSON format
 │   ├── graph_figure1.json              ← 78 cities, unweighted (Q1)
 │   ├── graph_figure2.json              ← 78 cities, weighted edges (Q2)
@@ -24,22 +29,23 @@ ethiopia_ai_ws/
 │   ├── question3_astar.py             ← A* Search
 │   └── question4_minimax.py           ← MiniMax Search
 └── ros2_ws/                            ← ROS 2 package for Q5
-    ├── package.xml / setup.py / setup.cfg
-    ├── resource/ethiopia_navigation
-    ├── data/graph_figure5.json
-    ├── launch/ethiopia_nav.launch.py   ← Gazebo + ROS bridge launch
-    ├── worlds/ethiopia.sdf             ← Generated Gazebo world
-    └── ethiopia_navigation/
-        ├── __init__.py
-        ├── world_builder.py            ← Q5.1 robot + Q5.2 world generator
-        └── navigator.py               ← Q5.3 ROS 2 BFS navigator node
+    ├── ... (ROS 2 workspace files)
 ```
 
 ---
 
 ## How to Run
 
-### Questions 1–4 (Python only, no extra dependencies)
+### 1. The Interactive Visualizer (Recommended)
+The project includes a web-based visualizer to see the algorithms in action step-by-step.
+
+```bash
+# Start the visualizer server
+python3 visualizer.py
+```
+Then open [http://localhost:8080](http://localhost:8080) in your browser.
+
+### 2. Terminal-based Scripts (Questions 1–4)
 
 ```bash
 # Run ALL questions at once
@@ -52,7 +58,7 @@ python3 src/question3_astar.py
 python3 src/question4_minimax.py
 ```
 
-### Question 5 (Requires ROS 2 Humble + Gazebo)
+### 3. Question 5 (Requires ROS 2 Humble + Gazebo)
 
 ```bash
 # Step 1 — Generate the Gazebo world file
@@ -96,6 +102,19 @@ ros2 run ethiopia_navigation navigator --ros-args -p start:="Addis Ababa" -p goa
 - Best achievable coffee quality: **7/10** (via Kaffa).
 - Decision path: Addis Ababa → Ambo → Buta Jirra → Worabe → Kaffa.
 - The adversary steers away from Gedo (which could yield 8/10).
+
+---
+
+## Interactive Visualizer Features
+
+The `visualizer.py` serves a custom application at `localhost:8080` with the following features:
+- **Step-by-Step Animation**: Watch the frontier expand and nodes get visited in real-time.
+- **Geography-Aware Layout**: Cities are placed in a layout roughly matching Ethiopia's map.
+- **Algorithm Toggle**: Switch between BFS, DFS, UCS, and A* instantly to compare their exploration patterns.
+- **MiniMax Game Tree**: A dedicated view for Question 4 showing the adversarial decision process and terminal utility values.
+- **Performance Stats**: View path length, total cost, and node counts for each run.
+
+---
 
 ### Question 5 — Robot Navigation (Figure 5)
 - **5.1** Three-wheel differential-drive robot with: Lidar (proximity), IMU (gyroscope), RGB Camera.
