@@ -1,4 +1,24 @@
-# Traveling Ethiopia AI Search Problem
+<p align="center">
+  <img src=".github/assets/banner.png" alt="Traveling Ethiopia: AI Search" width="100%"/>
+</p>
+
+<h1 align="center">Traveling Ethiopia: AI Search</h1>
+
+<p align="center"><i>BFS, DFS, uniform-cost, A* and minimax search over a state-space graph of Ethiopian cities</i></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Search-BFS_·_DFS_·_UCS_·_A*-d97706?style=for-the-badge" alt="Search"/>
+  <img src="https://img.shields.io/badge/Adversarial-Minimax-b45309?style=for-the-badge" alt="Adversarial"/>
+  <img src="https://img.shields.io/badge/ROS_2-22314E?style=for-the-badge&logo=ros&logoColor=white" alt="ROS 2"/>
+  <img src="https://img.shields.io/badge/License-MIT-16a34a?style=for-the-badge" alt="License"/>
+</p>
+
+<p align="center">
+  <a href="#questions-summary"><b>Questions</b></a> · <a href="#how-to-run"><b>How to run</b></a> · <a href="https://my-portfolio-main-anwar.vercel.app"><b>Author</b></a>
+</p>
+
+---
 
 An AI course project implementing various search algorithms on Ethiopian cities
 state-space graphs. All **five questions** are fully implemented and ready to present.
@@ -120,3 +140,19 @@ The `visualizer.py` serves a custom application at `localhost:8080` with the fol
 - **5.1** Three-wheel differential-drive robot with: Lidar (proximity), IMU (gyroscope), RGB Camera.
 - **5.2** Gazebo `.sdf` world with all cities from Figure 5 on a Cartesian grid, plus roads.
 - **5.3** ROS 2 node using **BFS** (uninformed search) to plan and navigate between any two cities.
+
+---
+
+## 👤 Author
+
+**Anwar Gashaw Yimam**: AI Engineer & Full-Stack Developer · MSc in Artificial Intelligence, Addis Ababa University
+
+<p>
+  <a href="https://my-portfolio-main-anwar.vercel.app"><img src="https://img.shields.io/badge/Portfolio-0f766e?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
+  <a href="https://www.linkedin.com/in/anwar-gashaw-yimam-518335260/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="https://github.com/reyan2541"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+</p>
+
+## 📄 License
+
+Released under the [MIT License](LICENSE). If this project helped you, consider giving it a ⭐.
