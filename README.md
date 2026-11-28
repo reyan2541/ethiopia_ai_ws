@@ -30,7 +30,7 @@ state-space graphs. All **five questions** are fully implemented and ready to pr
 ## Project Structure
 
 ```
-ethiopia_ai_ws/
+traveling-ethiopia-ai-search/
 ├── README.md                           ← This file
 ├── requirements.txt                    ← Python dependencies
 ├── visualizer.py                       ← GUI Server (Flask-free)
